@@ -1,4 +1,38 @@
-TODO Address all the features for loading files - either modules or schemas
+One of the main features of ml-javaclient-util is its support for loading modules into a MarkLogic modules database. 
+
+## Loading modules
+
+Prior to version 3.0.0, this was accomplished via a combination of XCC and the REST API:
+
+    DatabaseClient client = DatabaseClientFactory.newClient(...); // Use the ML Java Client API
+    XccAssetLoader assetLoader = new XccAssetLoader(client); // Can use XCC or the REST API to load asset modules
+    DefaultModulesLoader modulesLoader = new DefaultModulesLoader(assetLoader);
+    File modulesDir = new File("src/main/ml-modules");
+    ModulesFinder modulesFinder = new DefaultModulesFinder(); // Allows for adjusting where modules are stored on a filesystem
+    modulesLoader.loadModules(modulesDir, modulesFinder, client);
+
+Starting in version 3.0.0, all modules are loaded via the REST API:
+
+    DatabaseClient client = DatabaseClientFactory.newClient(...); // Use the ML Java Client API
+    AssetFileLoader assetFileLoader = new AssetFileLoader(client); // Uses the REST API to load asset modules
+    DefaultModulesLoader modulesLoader = new DefaultModulesLoader(assetLoader);
+    File modulesDir = new File("src/main/ml-modules");
+    ModulesFinder modulesFinder = new DefaultModulesFinder(); // Allows for adjusting where modules are stored on a filesystem
+    modulesLoader.loadModules(modulesDir, modulesFinder, client);
+
+## Loading any kind of file
+
+The support for loading asset modules in 3.0.0 is provided via the AssetFileLoader class, as shown above. This class extends GenericFileLoader, which provides a flexible and extensible API for loading files from multiple directories, where permissions and collections can be specified on a per-file basis. 
+
+GenericFileLoader provides the following features:
+
+1. Files can be loaded from one or more paths.
+1. Files are loaded via a BatchWriter, which means they can be loaded via the REST API, DMSDK, or XCC.
+1. Zero or more FileFilter objects can be used to configure which files are loaded. 
+1. Zero or more DocumentFileProcessor objects can be used to process each file as it's loaded. A processor can decide not to load the file, or it could modify the target URI, or the collections or permissions (see more details below), etc. 
+1. A default set of permissions and default set of collections can be defined.
+1. Tokens can be replaced in the text of a file before it's loaded.
+1. GenericFileLoader is aware of a number of extensions that indicate a file should be loaded as a binary, and more extensions can be added. 
 
 ## Specifying collections and permissions
 
