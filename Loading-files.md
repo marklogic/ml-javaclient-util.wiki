@@ -20,6 +20,10 @@ Starting in version 3.0.0, all modules are loaded via the REST API:
     ModulesFinder modulesFinder = new DefaultModulesFinder(); // Allows for adjusting where modules are stored on a filesystem
     modulesLoader.loadModules(modulesDir, modulesFinder, client);
 
+### Where modules should be stored
+
+See [this ml-gradle Wiki page](https://github.com/marklogic-community/ml-gradle/wiki/How-modules-are-loaded) for information on the expected directory structure for modules, including REST API modules and non-REST API modules. 
+
 ## Loading any kind of file
 
 The support for loading asset modules in 3.0.0 is provided via the AssetFileLoader class, as shown above. This class extends GenericFileLoader, which provides a flexible and extensible API for loading files from multiple directories, where permissions and collections can be specified on a per-file basis. 
