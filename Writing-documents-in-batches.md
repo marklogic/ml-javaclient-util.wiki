@@ -5,7 +5,7 @@ The [BatchWriter](https://github.com/rjrudin/ml-javaclient-util/tree/master/src/
 
 This capability is similar to what MLCP and DMSDK use under the hood, but it's intended to be usable in any context, with either the REST API or XCC as the API for connecting to MarkLogic.
 
-Via Spring's TaskExecutor library, you can essentially an infinite number of documents at this interface. The library will default to a sensible implementation of [ThreadPoolTaskExecutor](http://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/concurrent/ThreadPoolTaskExecutor.html),
+Via Spring's TaskExecutor library, you can essentially throw an infinite number of documents at this interface. The library will default to a sensible implementation of [ThreadPoolTaskExecutor](http://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/concurrent/ThreadPoolTaskExecutor.html),
 but you can override that with any TaskExecutor implementation you like.
 
 Here's a sample using two DatabaseClient instances:
