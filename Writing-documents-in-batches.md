@@ -8,6 +8,8 @@ This capability is similar to what MLCP and DMSDK use under the hood, but it's i
 Via Spring's TaskExecutor library, you can essentially throw an infinite number of documents at this interface. The library will default to a sensible implementation of [ThreadPoolTaskExecutor](http://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/concurrent/ThreadPoolTaskExecutor.html),
 but you can override that with any TaskExecutor implementation you like.
 
+Note that you still need to do the batching yourself (which Spring Batch handles nicely) - i.e. if you pass in a list of 1 million documents, this library will try to write them all in one request. The intent of this library is to write each batch asynchronously with a round-robin approach to which host the documents are written to - breaking up a very large list of documents into smaller lists is outside the scope of it (again, since it was first written within the context of Spring Batch, which handles batching). 
+
 Here's a sample using two DatabaseClient instances:
 
     // This is all basic Java Client API stuff
