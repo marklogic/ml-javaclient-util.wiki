@@ -40,3 +40,19 @@ And your directory would look like this:
     permissions.properties
 
 Note that these special properties files will NOT be loaded into MarkLogic - they're just there to provide metadata for files that you do want to load.
+
+**New in release 3.11.0** - you can now specify collections for every file in a directory via a wildcard:
+
+    *=collection1,collection2
+
+And likewise for permissions:
+
+    *=manage-user,read
+
+These are additive too, so you can still include collections/permissions for specific files:
+
+    *=all-data
+    test.json=json-data
+    test.xml=xml-data
+
+This feature will be present in version 3.13.0 of ml-app-deployer and ml-gradle.
