@@ -56,3 +56,9 @@ These are additive too, so you can still include collections/permissions for spe
     test.xml=xml-data
 
 This feature will be present in version 3.13.0 of ml-app-deployer and ml-gradle.
+
+**New in release 3.14.0** - when using ml-javaclient-util within a tool like ml-app-deployer or ml-gradle, tokens will be replaced within these files. For example, a permissions file can contain the following:
+
+    test.json=%%myRoleName%%,update
+
+And in an ml-gradle context, the Gradle property myRoleName (if defined) will be substituted in for "%%myRoleName%%". 
