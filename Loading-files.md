@@ -62,3 +62,5 @@ This feature will be present in version 3.13.0 of ml-app-deployer and ml-gradle.
     test.json=%%myRoleName%%,update
 
 And in an ml-gradle context, the Gradle property myRoleName (if defined) will be substituted in for "%%myRoleName%%". 
+
+**New in release 4.6.0** - `GenericFileLoader` and its subclasses can now cascade the values in `collections.properties` and `permissions.properties`. Calling `setCascadeCollections(true)` and `setCascadePermissions(true)` will enable this feature. 
