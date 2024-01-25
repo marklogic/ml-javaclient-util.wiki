@@ -64,3 +64,7 @@ This feature will be present in version 3.13.0 of ml-app-deployer and ml-gradle.
 And in an ml-gradle context, the Gradle property myRoleName (if defined) will be substituted in for "%%myRoleName%%". 
 
 **New in release 4.6.0** - `GenericFileLoader` and its subclasses can now cascade the values in `collections.properties` and `permissions.properties`. Calling `setCascadeCollections(true)` and `setCascadePermissions(true)` will enable this feature. 
+
+**New in release 4.7.0** - you can now use any [glob expression](https://docs.oracle.com/javase/8/docs/api/java/nio/file/FileSystem.html#getPathMatcher-java.lang.String-) to refer to many files instead of being limited to just `*`. For example, the following entry will be applied to all files ending in ".json":
+
+    *.json=rest-reader,read
